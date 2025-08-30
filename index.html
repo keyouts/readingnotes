@@ -7,24 +7,39 @@
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <div class="toolbar">
-    <div class="toolbar-row">
-      <button id="addNote">Add Note</button>
-      <button id="deleteNote">Delete Selected</button>
-      <select id="tagFilter">
+  <div class="toolbar" role="region" aria-labelledby="toolbarHeading">
+    <h1 id="toolbarHeading" class="visually-hidden">Idea Board Toolbar</h1>
+
+    <div class="toolbar-row" role="group" aria-label="Note controls">
+      <button id="addNote" aria-label="Add a new note to the board">Add Note</button>
+      <button id="deleteNote" aria-label="Delete selected notes">Delete Selected</button>
+      <label for="tagFilter" class="visually-hidden">Filter notes by tag</label>
+      <select id="tagFilter" aria-label="Filter notes by tag">
         <option value="all">Show All</option>
       </select>
     </div>
-    <div class="toolbar-row">
-      <input type="text" id="newTagInput" placeholder="New tag name" />
-      <button id="createTag">Create Tag</button>
-      <select id="tagDeleteSelect"></select>
-      <button id="deleteTag">Delete Tag</button>
+
+    <div class="toolbar-row" role="group" aria-label="Tag management controls">
+      <label for="newTagInput" class="visually-hidden">New tag name</label>
+      <input 
+        type="text" 
+        id="newTagInput" 
+        placeholder="New tag name" 
+        aria-label="Enter new tag name"
+      />
+      <button id="createTag" aria-label="Create new tag">Create Tag</button>
+
+      <label for="tagDeleteSelect" class="visually-hidden">Select tag to delete</label>
+      <select id="tagDeleteSelect" aria-label="Select tag to delete"></select>
+      <button id="deleteTag" aria-label="Delete selected tag">Delete Tag</button>
     </div>
   </div>
 
-  <div id="board"></div>
+  <div id="board" role="region" aria-label="Idea board where notes are displayed"></div>
 
   <script src="script.js"></script>
 </body>
+</html>
+
+
 </html>
